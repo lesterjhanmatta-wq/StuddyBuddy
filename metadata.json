@@ -1,0 +1,6 @@
+{
+  "name": "Cadence Study Hub",
+  "description": "A structured study reviewer hub featuring categorized flashcards, multi-format practice quizzes, and an SM-2 spaced repetition tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
