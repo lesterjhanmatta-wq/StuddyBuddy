@@ -75,7 +75,7 @@ export function QuizzesView({
   const [modalOpen, setModalOpen] = useState(false);
   const [newCatId, setNewCatId] = useState(categories[0]?.id ?? '');
   const [newFormat, setNewFormat] = useState<QuestionFormat>('mcq');
-  const [newDifficulty, setNewDifficulty] = useState<QuestionDifficulty>('Intermediate');
+  const [newDifficulty, setNewDifficulty] = useState<QuestionDifficulty>('Easy');
   const [newPrompt, setNewPrompt] = useState('');
   const [newOptions, setNewOptions] = useState(['', '', '', '']);
   const [newCorrectIdx, setNewCorrectIdx] = useState(0);
@@ -284,11 +284,10 @@ export function QuizzesView({
                       key={cat.id}
                       type="button"
                       onClick={() => toggleCategoryChoice(cat.id)}
-                      className={`flex items-center justify-between rounded-lg border px-3.5 py-3 text-left transition-colors ${
-                        checked
-                          ? 'border-red-500 bg-amber-50 text-stone-950 dark:border-amber-400 dark:bg-red-950/40 dark:text-stone-100'
-                          : 'border-amber-200/70 bg-white text-stone-600 hover:bg-amber-50/40 dark:border-stone-800 dark:bg-stone-900/50 dark:text-stone-400'
-                      }`}
+                      className={`flex items-center justify-between rounded-lg border px-3.5 py-3 text-left transition-colors ${checked
+                        ? 'border-red-500 bg-amber-50 text-stone-950 dark:border-amber-400 dark:bg-red-950/40 dark:text-stone-100'
+                        : 'border-amber-200/70 bg-white text-stone-600 hover:bg-amber-50/40 dark:border-stone-800 dark:bg-stone-900/50 dark:text-stone-400'
+                        }`}
                     >
                       <div className="min-w-0 pr-2">
                         <div className="text-sm font-semibold truncate">{cat.name}</div>
@@ -314,11 +313,10 @@ export function QuizzesView({
                   <button
                     type="button"
                     onClick={() => setQuizMode('study')}
-                    className={`rounded-lg border p-3 text-left transition-colors ${
-                      quizMode === 'study'
-                        ? 'border-red-500 bg-amber-50 dark:border-amber-400 dark:bg-red-950/40'
-                        : 'border-amber-200/70 bg-white dark:border-stone-800 dark:bg-stone-900/50'
-                    }`}
+                    className={`rounded-lg border p-3 text-left transition-colors ${quizMode === 'study'
+                      ? 'border-red-500 bg-amber-50 dark:border-amber-400 dark:bg-red-950/40'
+                      : 'border-amber-200/70 bg-white dark:border-stone-800 dark:bg-stone-900/50'
+                      }`}
                   >
                     <div className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                       Study Mode
@@ -330,11 +328,10 @@ export function QuizzesView({
                   <button
                     type="button"
                     onClick={() => setQuizMode('exam')}
-                    className={`rounded-lg border p-3 text-left transition-colors ${
-                      quizMode === 'exam'
-                        ? 'border-red-500 bg-amber-50 dark:border-amber-400 dark:bg-red-950/40'
-                        : 'border-amber-200/70 bg-white dark:border-stone-800 dark:bg-stone-900/50'
-                    }`}
+                    className={`rounded-lg border p-3 text-left transition-colors ${quizMode === 'exam'
+                      ? 'border-red-500 bg-amber-50 dark:border-amber-400 dark:bg-red-950/40'
+                      : 'border-amber-200/70 bg-white dark:border-stone-800 dark:bg-stone-900/50'
+                      }`}
                   >
                     <div className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                       Exam Mode
@@ -362,11 +359,10 @@ export function QuizzesView({
                         key={opt.label}
                         type="button"
                         onClick={() => setQuestionLimit(opt.val)}
-                        className={`flex-1 rounded-md py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
-                          questionLimit === opt.val
-                            ? 'bg-white text-red-700 shadow-xs dark:bg-stone-800 dark:text-amber-300'
-                            : 'text-stone-600 dark:text-stone-400'
-                        }`}
+                        className={`flex-1 rounded-md py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors ${questionLimit === opt.val
+                          ? 'bg-white text-red-700 shadow-xs dark:bg-stone-800 dark:text-amber-300'
+                          : 'text-stone-600 dark:text-stone-400'
+                          }`}
                       >
                         {opt.label}
                       </button>
@@ -384,9 +380,9 @@ export function QuizzesView({
                     className="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-xs font-medium text-stone-900 focus:border-red-500 focus:outline-none dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
                   >
                     <option value="All">All Difficulties</option>
-                    <option value="Foundational">Foundational</option>
-                    <option value="Intermediate">Intermediate</option>
-                    <option value="Advanced">Advanced</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
                   </select>
                 </div>
               </div>
@@ -445,8 +441,8 @@ export function QuizzesView({
                               pct >= 80
                                 ? 'text-emerald-600 dark:text-emerald-400'
                                 : pct >= 60
-                                ? 'text-amber-600 dark:text-amber-400'
-                                : 'text-red-600 dark:text-red-400'
+                                  ? 'text-amber-600 dark:text-amber-400'
+                                  : 'text-red-600 dark:text-red-400'
                             }
                           >
                             {att.correctCount}/{att.totalQuestions} ({pct}%)
@@ -547,9 +543,9 @@ export function QuizzesView({
                       onChange={(e) => setNewDifficulty(e.target.value as QuestionDifficulty)}
                       className="w-full rounded-lg border border-amber-200 bg-white px-2.5 py-2 text-xs text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
                     >
-                      <option value="Foundational">Foundational</option>
-                      <option value="Intermediate">Intermediate</option>
-                      <option value="Advanced">Advanced</option>
+                      <option value="Easy">Easy</option>
+                      <option value="Medium">Medium</option>
+                      <option value="Hard">Hard</option>
                     </select>
                   </div>
                 </div>
@@ -607,7 +603,7 @@ export function QuizzesView({
                       required
                       value={newRecallAnswers}
                       onChange={(e) => setNewRecallAnswers(e.target.value)}
-                      placeholder="e.g. mitochondria, mitochondrion"
+                      placeholder="e.g. oxygen, O2"
                       className="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
                     />
                   </div>
@@ -673,11 +669,10 @@ export function QuizzesView({
               onClick={() =>
                 setFlaggedIds((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
               }
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                flaggedIds[q.id]
-                  ? 'bg-amber-200 text-stone-950 dark:bg-amber-500/30 dark:text-amber-200'
-                  : 'text-stone-600 hover:bg-amber-50 dark:text-stone-400 dark:hover:bg-stone-800'
-              }`}
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${flaggedIds[q.id]
+                ? 'bg-amber-200 text-stone-950 dark:bg-amber-500/30 dark:text-amber-200'
+                : 'text-stone-600 hover:bg-amber-50 dark:text-stone-400 dark:hover:bg-stone-800'
+                }`}
             >
               <Flag className="h-3.5 w-3.5" />
               {flaggedIds[q.id] ? 'Flagged' : 'Flag'}
@@ -699,15 +694,14 @@ export function QuizzesView({
                 key={item.id}
                 type="button"
                 onClick={() => setCursor(idx)}
-                className={`h-8 min-w-8 rounded-md px-2 font-mono text-xs font-semibold tabular-nums transition-colors border ${
-                  current
-                    ? 'border-red-600 bg-red-600 text-white'
-                    : flagged
+                className={`h-8 min-w-8 rounded-md px-2 font-mono text-xs font-semibold tabular-nums transition-colors border ${current
+                  ? 'border-red-600 bg-red-600 text-white'
+                  : flagged
                     ? 'border-amber-400 bg-amber-100 text-stone-950 dark:bg-amber-950/40 dark:text-amber-300'
                     : answered
-                    ? 'border-amber-300 bg-amber-50 text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100'
-                    : 'border-amber-200/70 bg-white text-stone-500 dark:border-stone-800 dark:bg-[#1E1717] dark:text-stone-400'
-                }`}
+                      ? 'border-amber-300 bg-amber-50 text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100'
+                      : 'border-amber-200/70 bg-white text-stone-500 dark:border-stone-800 dark:bg-[#1E1717] dark:text-stone-400'
+                  }`}
               >
                 {idx + 1}
               </button>
@@ -811,11 +805,10 @@ export function QuizzesView({
               </div>
               {isSubmittedInStudy && (
                 <div
-                  className={`text-xs font-semibold ${
-                    isCorrectNow
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : 'text-red-600 dark:text-red-400'
-                  }`}
+                  className={`text-xs font-semibold ${isCorrectNow
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-red-600 dark:text-red-400'
+                    }`}
                 >
                   {isCorrectNow
                     ? 'Accepted match!'
@@ -948,11 +941,10 @@ export function QuizzesView({
                     Q{idx + 1} · {categoryMap.get(q.categoryId)?.name}
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 ${
-                      ok
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-red-600 dark:text-red-400'
-                    }`}
+                    className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 ${ok
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : 'text-red-600 dark:text-red-400'
+                      }`}
                   >
                     {ok ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertCircle className="h-3.5 w-3.5" />}
                     {ok ? 'Correct' : 'Missed'}
